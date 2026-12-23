@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nSedo | VIP Number Finder Pro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fb;color:#1c203e;font:16px Arial,"Noto Sans Bengali",sans-serif}main{max-width:960px;margin:auto;padding:0 18px 32px}header,.row,article,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:78px}strong{font-size:23px;letter-spacing:-1px}b.logo{display:inline-grid;place-items:center;color:white;background:#5543d9;width:35px;height:35px;border-radius:12px;margin-right:8px}small,p,footer{color:#636a82}button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer;border:1px solid #dfe2ee;background:white;border-radius:12px;padding:9px 14px;text-decoration:none}button:hover,a:hover{border-color:#6554df}button:disabled{opacity:.6;cursor:wait}section{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#171a40,#3b308b);padding:32px 32px 62px;color:white;border-radius:25px}section:after{content:"";position:absolute;z-index:-1;width:440px;height:440px;right:-80px;top:-148px;border-radius:48%;background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#998dff55 11px 12px);transform:skew(-23deg) scaleY(.74)}section span{color:#adf4da;letter-spacing:2px;font:bold 12px Arial}h1{font-size:clamp(26px,4vw,41px);margin:10px 0 0}section p{color:#e0dffb;margin:4px 0}form,article,.empty{background:white;border-radius:19px;border:1px solid #e4e6f2;padding:22px}form{margin:-38px 22px 25px;position:relative;box-shadow:0 12px 32px #19173b0c}nav{justify-content:start;margin-bottom:19px}nav button{flex:1;font-weight:bold}button[aria-pressed=true]{background:#f1efff;color:#4834c9;border-color:#6655ea}i{display:inline-block;background:#ee3351;width:9px;height:9px;border-radius:50%;margin-right:7px}nav button+button i{background:#fc691f}label{display:block;margin-bottom:7px}.field{display:flex;flex:1;min-width:0;align-items:center;padding:0 14px;border:1px solid #d9ddeb;border-radius:13px;font:bold 21px monospace;height:56px}.field:focus-within{outline:2px solid #6853de}.field span{padding-right:10px;border-right:1px solid #dadeea;color:#5646cd}input{outline:none;border:0;padding-left:10px;width:100%;min-width:0;letter-spacing:2px}.primary{background:#5644d9;color:white;border:0;height:56px;padding:0 28px;font-weight:bold}.primary:hover{background:#402dc0}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.chips button{background:#f4f5fa;padding:5px 11px;font:15px monospace;border:0}form small{display:block;margin-top:14px}h2{font-size:21px;margin:0}#state{margin:12px 0;overflow-wrap:anywhere}#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}article{padding:17px;flex-wrap:wrap}article b{display:block;font:700 20px monospace;margin-bottom:5px}article small{font-size:14px}.empty{grid-column:1/-1;text-align:center;color:#646982;padding:30px 12px}.actions{display:flex;gap:6px}.actions button{padding:6px 10px;color:#493cc1}mark{background:#e7fbf2;color:#067650;border-radius:6px}footer{text-align:center;font-size:14px;margin-top:28px}footer a{display:inline-block;margin:4px}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#20234a;color:white;padding:10px 18px;border-radius:12px}#toast:empty{display:none}
+@media(max-width:650px){main{padding:0 12px 24px}header{height:66px}section{padding:22px 16px 48px}section:after{opacity:.4}form{margin:-29px 6px 22px;padding:14px}.search{display:grid;grid-template-columns:100%}#grid{grid-template-columns:1fr}nav button{padding:10px 4px}select{max-width:45%}article{padding:14px}h2{font-size:18px}section p{font-size:14px}}
+</style>
+<main>
+<header><strong><b class="logo">n</b>nSedo</strong><button id="saved">♡ পছন্দের তালিকা · 0</button></header>
+<section><span>VIP NUMBER FINDER &nbsp; / &nbsp; PRO</span><h1>পছন্দের নম্বর খুঁজুন</h1><p>রবি ও এয়ারটেল প্রিপেইড সিমের জন্য লাইভ যাচাই</p></section>
+<form>
+<nav><button type="button" aria-pressed="true" data-prefix="018"><i></i>Robi · 018</button><button type="button" aria-pressed="false" data-prefix="016"><i></i>Airtel · 016</button></nav>
+<label for="digits">শেষ ১–৮টি অঙ্ক অথবা পুরো নম্বর লিখুন</label>
+<div class="row search"><div class="field"><span id="prefix">018</span><input inputmode="numeric" autocomplete="off" id="digits" placeholder="1234 1234" maxlength="22" required></div><button class="primary" id="check">লাইভ যাচাই করুন →</button></div>
+<div class="chips"><button type="button">7777</button><button type="button">1212</button><button type="button">1234</button><button type="button">1001</button><button type="button">0000</button><button type="button">112233</button></div>
+<small>৮টির কম অঙ্ক দিলে ওই অঙ্ক দিয়ে শেষ হয় এমন ৫টি নমুনা যাচাই হবে। অনুসন্ধানের নম্বর অপারেটরের কাছে পাঠানো হয়।</small>
+</form>
+<div class="row"><h2 id="heading">অনুসন্ধানের ফলাফল</h2><select aria-label="ফলাফল বাছাই" id="filter"><option value="all">সব নম্বর</option><option value="match">শেষের অঙ্ক মিলেছে</option><option value="vip">শুধু VIP প্যাটার্ন</option></select></div>
+<p role="status" id="state"></p><div id="grid"></div>
+<footer>নম্বর খালি থাকলেও বুকিংয়ের আগে আবার যাচাই করুন। nSedo একটি স্বতন্ত্র টুল।<br><a href="https://www.robi.com.bd/en/sim-services?requestType=NEW" target="_blank" rel="noopener">Robi SIM ↗</a><a href="https://www.bd.airtel.com/bn/sim-services" target="_blank" rel="noopener">Airtel SIM ↗</a></footer>
+</main><div role="status" id="toast"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), digits=$('digits'), filter=$('filter'), saved=$('saved');
+let favorites=new Set(),results=new Set(),suffix='',showSaved=false,busy=false,timer;
+try{favorites=new Set(JSON.parse(localStorage.getItem('vip.pro')||'[]').filter(n=>/^01[68]\d{8}$/.test(n)))}catch{}
+function message(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2100)}
+function choose(p){
+ $('prefix').textContent=p;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.prefix===p));
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{choose(b.dataset.prefix);digits.value='';digits.focus()});
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{digits.value=b.textContent;digits.focus()});
+function pattern(n){
+ const s=n.slice(-8);
+ if(/(\d)\1{3,}$/.test(s))return 'একই অঙ্ক';
+ if(/(\d{4})\1$/.test(s)||/(\d{2})\1$/.test(s))return 'পুনরাবৃত্তি';
+ if(/(\d)(\d)\2\1$/.test(s))return 'আয়না';
+ if(/(\d)\1(\d)\2$/.test(s))return 'জোড়া';
+ if('0123456789876543210'.includes(s.slice(-4)))return 'ক্রমিক';
+ return '';
+}
+function render(){
+ saved.textContent=showSaved?'← ফলাফলে ফিরুন':'♡ পছন্দের তালিকা · '+favorites.size;
+ $('heading').textContent=showSaved?'পছন্দের নম্বর':'অনুসন্ধানের ফলাফল';
+ $('state').hidden=filter.hidden=showSaved;
+ const grid=$('grid');grid.replaceChildren();
+ const match=n=>!!suffix&&n.endsWith(suffix);
+ const rank=n=>10*match(n)+!!pattern(n);
+ let list=Array.from(showSaved?favorites:results).filter(n=>showSaved||filter.value==='all'||(filter.value==='vip'?pattern(n):match(n))).sort((a,b)=>rank(b)-rank(a));
+ if(!list.length){
+ const box=document.createElement('div');box.className='empty';
+ box.textContent=showSaved?'♡ চাপলে পছন্দের নম্বর এখানে থাকবে।':results.size?'এই ফিল্টারে কোনো নম্বর নেই।':busy?'অপারেটরের উত্তরের অপেক্ষায়…':suffix?'দেখানোর মতো কোনো নম্বর নেই।':'উপরের একটি প্যাটার্ন বেছে নিন অথবা নিজের নম্বর লিখুন।';
+ grid.append(box);
+ }
+ for(const n of list){
+ const card=document.createElement('article'), info=document.createElement('div'), num=document.createElement('b'), note=document.createElement('small');
+ num.textContent=n.slice(0,3)+' '+n.slice(3,7)+' '+n.slice(7);
+ note.textContent=(showSaved?'আবার যাচাই করুন':match(n)?'মিলেছে':'বিকল্প')+' · '+(pattern(n)|| (n.startsWith('018')?'Robi':'Airtel'));
+ if(!showSaved&&match(n))note.style.color='#047454';
+ info.append(num,note);
+ const actions=document.createElement('div');actions.className='actions';
+ function action(label,title,fn){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-label',title+' '+n);b.onclick=fn;actions.append(b)}
+ action('কপি','কপি',async()=>{try{await navigator.clipboard.writeText(n);message('কপি হয়েছে')}catch{window.prompt('নম্বর কপি করুন',n)}});
+ action(favorites.has(n)?'♥':'♡','পছন্দ পরিবর্তন',()=>{if(favorites.has(n))favorites.delete(n);else favorites.add(n);try{localStorage.setItem('vip.pro',JSON.stringify([...favorites]))}catch{message('শুধু এই সেশনে থাকবে')}render()});
+ if(showSaved)action('↗','যাচাই',()=>{if(!busy){digits.value=n;document.querySelector('form').requestSubmit()}});
+ card.append(info,actions);grid.append(card);
+ }
+}
+saved.onclick=()=>{showSaved=!showSaved;render()};filter.onchange=render;
+async function lookup(n){
+ const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),12000);
+ try{
+ const response=await fetch('https://da-api.robi.com.bd/da-nll/free-msisdn/get-msisdn-list',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',signal:controller.signal,body:JSON.stringify({msisdn:'88'+n,brand:n.startsWith('018')?'ROBI':'AIRTEL',simCategory:'PREPAID'})});
+ if(!response.ok)throw Error();
+ const data=await response.json();
+ if(data.status!=='SUCCESSFUL'||typeof data.available!=='boolean')throw Error();
+ if(data.available)results.add(n);else results.delete(n);
+ for(const raw of Array.isArray(data.freeMsisdnList)?data.freeMsisdnList:[]){
+ const alt=String(raw).replace(/^88/,'');
+ if(alt!==n&&/^01[68]\d{8}$/.test(alt)&&alt.startsWith(n.slice(0,3)))results.add(alt);
+ }
+ return data.available;
+ }finally{clearTimeout(timeout)}
+}
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;
+ let s=digits.value.replace(/[০-৯]/g,c=>c.charCodeAt(0)-2534).replace(/[\s-]/g,'').replace(/^\+?88(?=01[68]\d{8}$)/,'');
+ if(/^01[68]\d{8}$/.test(s)){choose(s.slice(0,3));s=s.slice(3)}
+ if(!/^\d{1,8}$/.test(s)){message('সঠিক ০১৬ বা ০১৮ নম্বর অথবা ১–৮টি অঙ্ক দিন');return}
+ suffix=digits.value=s;showSaved=false;busy=true;results.clear();filter.value='all';
+ const p=$('prefix').textContent, todo=new Set(), count=s.length===8?1:5;
+ const seed=Math.floor(Math.random()*1e8);
+ for(let i=0;i<count;i++)todo.add(p+String(seed+i*7919).slice(-(8-s.length)).padStart(8-s.length,'0').slice(0,8-s.length)+s);
+ const controls=document.querySelectorAll('form button, input, #saved');controls.forEach(b=>b.disabled=true);
+ let done=0,available=false;
+ try{
+ for(const n of todo){
+ $('state').textContent='যাচাই চলছে · '+(done+1)+' / '+count;render();
+ available=await lookup(n);done++;
+ if(done<count)await new Promise(r=>setTimeout(r,700));
+ }
+ $('state').textContent=(count===1?p+s+(available?' এখন খালি।':' এখন খালি নেই।'):'৫টি নমুনা যাচাই হয়েছে।')+' মিলেছে '+[...results].filter(x=>x.endsWith(s)).length+'টি · বিকল্প '+[...results].filter(x=>!x.endsWith(s)).length+'টি';
+ }catch{$('state').textContent='যাচাই অসম্পূর্ণ ('+done+'/'+count+')। অপারেটরের উত্তর পাওয়া যায়নি। পরে আবার চেষ্টা করুন।'}
+ finally{busy=false;controls.forEach(b=>b.disabled=false);render()}
+};
+render();
+</script></html>
