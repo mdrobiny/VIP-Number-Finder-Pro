@@ -16,17 +16,19 @@ form,article,.empty{background:var(--card);border:1px solid var(--line);border-r
 <g transform="translate(191 12) rotate(14)"><use href="#card" y="6" fill="#452298"/><use href="#card" fill="url(#sim)" stroke="#eadcff" stroke-width="2"/><text x="17" y="36" fill="#fff" font-family="Arial" font-weight="900" font-size="24">VIP</text><rect x="27" y="64" width="76" height="61" rx="12" fill="url(#gold)" stroke="#fff0ab" stroke-width="2"/><path d="M50 64V80H27M80 64V80H103M27 108H50V125M103 108H80V125M27 94H49M103 94H81M50 80Q41 94 50 108H80Q89 94 80 80Z" fill="none" stroke="#ab6f35" stroke-width="2"/></g><use href="#spark" x="349" y="91"/><use href="#spark" x="74" y="67"/><circle cx="325" cy="146" r="4" fill="#acffea"/></svg>
 <div class="eyebrow">VIP NUMBER FINDER PRO</div><h1 data-t="পছন্দের নম্বর খুঁজুন|Find your VIP number"></h1><p data-t="রবি ও এয়ারটেল প্রিপেইড নম্বরের লাইভ যাচাই|Live checks for Robi and Airtel prepaid SIMs"></p></section>
 <form><nav><button type="button" data-prefix="018"><i>R</i>Robi <small>018</small></button><button type="button" data-prefix="016"><i>a</i>Airtel <small>016</small></button></nav>
-<label for="digits" data-t="শেষ ১–৮টি অঙ্ক বা পুরো নম্বর লিখুন|Enter the last 1–8 digits or a full number"></label>
-<div class="row search"><div class="field"><span id="prefix">018</span><input id="digits" inputmode="numeric" maxlength="22" placeholder="1234 1234" autocomplete="off" required></div><button id="check"></button></div>
+<label for="digits" data-t="শুরু, শেষ বা পুরো নম্বর লিখুন|Enter a prefix, ending or full number"></label>
+<div class="row search"><div class="field"><span id="prefix">018</span><input id="digits" inputmode="numeric" maxlength="22" placeholder="018666" autocomplete="off" required></div><button id="check"></button></div>
 <div class="chips"><span data-t="জনপ্রিয় প্যাটার্ন|Popular patterns"></span></div>
-<small data-t="৮টির কম অঙ্ক দিলে একই শেষাংশের ৫টি নম্বর যাচাই হবে। যাচাইয়ের জন্য নম্বর অপারেটরের কাছে পাঠানো হয়।|Shorter searches check five sample numbers with that ending. Numbers are sent to the operator for verification."></small></form>
-<div id="area"><div class="row"><h2 id="heading"></h2><select id="filter"><option value="all" data-t="সব নম্বর|All numbers"></option><option value="match" data-t="শুধু মিল|Matches only"></option><option value="vip" data-t="VIP প্যাটার্ন|VIP patterns"></option></select></div><p role="status" id="state"></p><progress id="bar" hidden></progress><div id="grid"></div></div>
+<small data-t="018666 লিখলে শুরুতে 018666, আর 666 লিখলে শেষে 666 মিলবে। আংশিক সার্চে অপারেটরের কাছে ৫টি নমুনা যাচাই হয়।|018666 matches the beginning. 666 matches the ending. Partial searches check five samples with the operator."></small></form>
+<div id="area"><div class="row"><h2 id="heading"></h2><select id="filter"><option value="all" data-t="সব মিল|All matches"></option><option value="vip" data-t="VIP প্যাটার্ন|VIP patterns"></option></select></div><p role="status" id="state"></p><progress id="bar" hidden></progress><div id="grid"></div></div>
 <footer><span data-t="nSedo একটি স্বতন্ত্র টুল। বুকিংয়ের আগে নম্বর আবার যাচাই করুন।|Independent tool by nSedo. Recheck availability before booking."></span><div class="actions"><a href="https://www.robi.com.bd/en/sim-services?requestType=NEW" target="_blank" rel="noopener">Robi SIM ↗</a><a href="https://www.bd.airtel.com/bn/sim-services" target="_blank" rel="noopener">Airtel SIM ↗</a></div></footer>
 </main><div id="toast" role="status"></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), digits=$('digits'), filter=$('filter'), saved=$('saved');
-let favorites=new Set(),results=new Set(),suffix='',showSaved=false,busy=false,timer;
+let starts='', ending='';
+const matches=n=>n.startsWith(starts)&&n.endsWith(ending);
+let favorites=new Set(),results=new Set(),queryText='',showSaved=false,busy=false,timer;
 try{favorites=new Set(JSON.parse(localStorage.getItem('vip.pro')||'[]').filter(n=>/^01[68]\d{8}$/.test(n)))}catch{}
 function message(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2100)}
 async function lookup(n){
@@ -39,7 +41,7 @@ async function lookup(n){
  if(data.available)results.add(n);else results.delete(n);
  for(const raw of Array.isArray(data.freeMsisdnList)?data.freeMsisdnList:[]){
  const alt=String(raw).replace(/^88/,'');
- if(alt!==n&&/^01[68]\d{8}$/.test(alt)&&alt.startsWith(n.slice(0,3)))results.add(alt);
+ if(alt!==n&&/^01[68]\d{8}$/.test(alt)&&matches(alt))results.add(alt);
  }
  return data.available;
  }finally{clearTimeout(timeout)}
@@ -50,9 +52,17 @@ let en=false,dark=false,done=0,count=0,full='',available=false,error=false;
 try{en=localStorage.vipLang==='en';dark=localStorage.vipMode==='dark'}catch{}
 const t=(bn,eng)=>en?eng:bn;
 function choose(p){$('prefix').textContent=p;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.prefix===p))}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{choose(b.dataset.prefix);digits.value='';digits.focus()});
+const normalized=()=>digits.value.replace(/[০-৯]/g,c=>c.charCodeAt(0)-2534).replace(/[\s-]/g,'').replace(/^\+?88(?=01[68]\d{0,8}$)/,'');
+function syncInput(){
+ const v=normalized(), prefix=/^01[68]/.test(v);
+ $('prefix').hidden=prefix;
+ if(prefix)choose(v.slice(0,3));
+ if(!busy&&queryText){queryText='';results.clear();render()}
+}
+digits.oninput=syncInput;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{choose(b.dataset.prefix);digits.value='';syncInput();digits.focus()});
 for(const s of ['7777','1212','1234','1001','0000','112233']){
- const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>{digits.value=s;digits.focus()};document.querySelector('.chips').append(b)
+ const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>{digits.value=s;syncInput();digits.focus()};document.querySelector('.chips').append(b)
 }
 function pattern(n){
  const s=n.slice(-8);
@@ -75,20 +85,20 @@ function render(){
  filter.ariaLabel=t('ফলাফল বাছাই','Filter results');
  $('state').hidden=filter.hidden=showSaved;
  $('bar').hidden=!busy;$('bar').max=count||1;$('bar').value=done;
- const match=n=>!!suffix&&n.endsWith(suffix), rank=n=>10*match(n)+!!pattern(n);
+ const match=n=>!!queryText&&matches(n), rank=n=>10*match(n)+!!pattern(n);
  const hits=[...results].filter(match).length;
- $('state').textContent=!suffix?'':busy?t('যাচাই চলছে','Checking')+' · '+(done+1)+' / '+count:error?t('যাচাই অসম্পূর্ণ। একটু পরে আবার চেষ্টা করুন।','Check incomplete. Please retry later.')+' ('+done+'/'+count+')':(count===1?full+(available?t(' এখন খালি।',' is available.'):t(' এখন খালি নেই।',' is unavailable.')):t('৫টি নমুনা যাচাই হয়েছে।','Checked 5 samples.'))+' '+t('মিলেছে ','Matches ')+hits+' · '+t('বিকল্প ','Alternatives ')+(results.size-hits);
+ $('state').textContent=!queryText?'':busy?t('যাচাই চলছে','Checking')+' · '+(done+1)+' / '+count:error?t('যাচাই অসম্পূর্ণ। একটু পরে আবার চেষ্টা করুন।','Check incomplete. Please retry later.')+' ('+done+'/'+count+')':(count===1?full+(available?t(' এখন খালি।',' is available.'):t(' এখন খালি নেই।',' is unavailable.')):t('৫টি নমুনা যাচাই হয়েছে।','Checked 5 samples.'))+' '+t('মিলেছে ','Matches ')+hits;
  const grid=$('grid');grid.replaceChildren();
  const list=Array.from(showSaved?favorites:results).filter(n=>showSaved||filter.value==='all'||(filter.value==='vip'?pattern(n):match(n))).sort((a,b)=>rank(b)-rank(a));
  if(!list.length){
  const box=document.createElement('div');box.className='empty';
- box.innerHTML=icon(showSaved?'heart':'search')+(showSaved?t('হার্ট চিহ্নে চাপলে নম্বর এখানে থাকবে।','Tap a heart to save a number here.'):results.size?t('এই ফিল্টারে কোনো নম্বর নেই।','No numbers match this filter.'):busy?t('অপারেটরের উত্তরের অপেক্ষায়…','Waiting for the operator…'):suffix?t('দেখানোর মতো কোনো নম্বর নেই।','No numbers to display.'):t('একটি প্যাটার্ন বেছে নিন অথবা নিজের নম্বর লিখুন।','Choose a pattern or enter a number above.'));
+ box.innerHTML=icon(showSaved?'heart':'search')+(showSaved?t('হার্ট চিহ্নে চাপলে নম্বর এখানে থাকবে।','Tap a heart to save a number here.'):results.size?t('এই ফিল্টারে কোনো নম্বর নেই।','No numbers match this filter.'):busy?t('অপারেটরের উত্তরের অপেক্ষায়…','Waiting for the operator…'):queryText?(error?t('ফলাফল পাওয়া যায়নি।','No results received.'):count===1?t('এই নম্বরটি খালি নেই।','This number is unavailable.'):t('এই ৫টি নমুনায় মিল নেই। আবার খুঁজলে অন্য নম্বর যাচাই হবে।','No match in this sample. Search again to check another set.')):t('একটি প্যাটার্ন বেছে নিন অথবা নিজের নম্বর লিখুন।','Choose a pattern or enter a number above.'));
  grid.append(box);
  }
  for(const n of list){
  const card=document.createElement('article'), info=document.createElement('div'), num=document.createElement('b'), note=document.createElement('small');
  num.textContent=n.slice(0,3)+' '+n.slice(3,7)+' '+n.slice(7);
- note.textContent=(showSaved?t('আবার যাচাই করুন','Recheck'):match(n)?t('মিলেছে','Match'):t('বিকল্প','Alternative'))+' · '+(pattern(n)|| (n.startsWith('018')?'Robi':'Airtel'));
+ note.textContent=(showSaved?t('আবার যাচাই করুন','Recheck'):t('মিলেছে','Match'))+' · '+(pattern(n)|| (n.startsWith('018')?'Robi':'Airtel'));
  if(!showSaved&&match(n))note.style.color='var(--green)';
  info.append(num,note);
  const actions=document.createElement('div');actions.className='actions';
@@ -104,18 +114,19 @@ $('lang').onclick=()=>{en=!en;try{localStorage.vipLang=en?'en':'bn'}catch{}rende
 saved.onclick=()=>{showSaved=!showSaved;render()};filter.onchange=render;
 document.querySelector('form').onsubmit=async e=>{
  e.preventDefault();if(busy)return;
- let s=digits.value.replace(/[০-৯]/g,c=>c.charCodeAt(0)-2534).replace(/[\s-]/g,'').replace(/^\+?88(?=01[68]\d{8}$)/,'');
- if(/^01[68]\d{8}$/.test(s)){choose(s.slice(0,3));s=s.slice(3)}
- if(!/^\d{1,8}$/.test(s)){message(t('সঠিক ০১৬ বা ০১৮ নম্বর অথবা ১–৮টি অঙ্ক দিন','Enter a valid 016 or 018 number or 1–8 digits'));return}
- suffix=digits.value=s;showSaved=false;busy=true;results.clear();filter.value='all';
- const p=$('prefix').textContent, width=8-s.length, seed=Math.floor(Math.random()*1e8);
- count=width?5:1;full=p+s;done=0;error=false;
+ const s=normalized(), prefix=/^01[68]/.test(s);
+ if(!/^\d+$/.test(s)||s.length>(prefix?11:8)){message(t('সঠিক ০১৬ বা ০১৮ নম্বর অথবা ১–৮টি অঙ্ক দিন','Enter a valid 016 or 018 number or 1–8 digits'));return}
+ syncInput();
+ starts=prefix?s:$('prefix').textContent;ending=prefix?'':s;
+ queryText=s;showSaved=false;busy=true;results.clear();filter.value='all';
+ const width=11-starts.length-ending.length, seed=Math.floor(Math.random()*1e8);
+ count=width?5:1;full=starts+ending;done=0;error=false;
  const controls=document.querySelectorAll('form button, input, #saved');controls.forEach(b=>b.disabled=true);
  try{
  while(done<count){
  render();
  const middle=width?String((seed+done*7919)%10**width).padStart(width,'0'):'';
- available=await lookup(p+middle+s);done++;
+ available=await lookup(starts+middle+ending);done++;
  if(done<count)await new Promise(r=>setTimeout(r,700));
  }
  }catch{error=true}
