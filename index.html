@@ -5,7 +5,7 @@ body.dark{color-scheme:dark;--bg:#0e0d18;--card:#1b192a;--text:#f6f5ff;--muted:#
 main{max-width:1040px;margin:auto;padding:0 24px}header,.row,nav,.actions,article,.brand,button,.field,.chips,footer{display:flex;align-items:center;gap:10px}header,.row,article,footer{justify-content:space-between}header{height:82px}.brand{font:bold 25px Arial;letter-spacing:-1.2px}.brand svg{width:38px;height:38px}button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 15px;font-size:14px;text-decoration:none;font-weight:600;justify-content:center;transition:.16s}button:hover,a:hover{border-color:var(--purple);color:var(--purple)}button:active{transform:scale(.97)}button:disabled{cursor:wait;opacity:.7}svg{width:20px;height:20px;flex:none}button svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#theme,#lang{padding:10px;min-height:44px}#saved{color:var(--purple)}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 84% 54%,#7445e6,transparent 54%),linear-gradient(112deg,#1a123e,#492496);color:white;padding:36px 44px 94px;border-radius:28px;isolation:isolate}.art{position:absolute;right:0;top:0;height:100%;width:46%;z-index:-1}.eyebrow{font:bold 11px Arial;color:#dcd1ff;letter-spacing:2px;display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:23px;height:2px;background:#b89bff}h1{font-size:clamp(28px,4vw,42px);line-height:1.3;margin:14px 0 6px;letter-spacing:-1px}.hero p{margin:0;color:#e4dbff;font-size:16px}
 form,article,.empty{background:var(--card);border:1px solid var(--line);border-radius:20px}form{position:relative;margin:-66px 32px 30px;padding:26px 30px;box-shadow:0 12px 28px #2414560b}nav{margin-bottom:20px}nav button{flex:1;font:bold 17px Arial;padding:14px;gap:8px}nav small{font:14px Arial;color:var(--muted)}nav button:after{content:'';width:14px;height:14px;border:1px solid var(--line);border-radius:50%;margin-left:auto}nav [aria-pressed=true]{background:var(--soft);border-color:var(--purple);color:var(--purple)}nav [aria-pressed=true]:after{border:5px solid var(--purple);width:6px;height:6px;background:var(--card)}i{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#ff734b,#de1249);color:white;font:bold 18px Arial}nav button+button i{border-radius:50%;background:#e60021;font-size:21px}label{display:block;font-weight:600;font-size:15px;margin-bottom:7px}.field{background:var(--bg);border-radius:13px;min-width:0;flex:1;border:1px solid var(--line);height:58px;padding:0 17px;font:bold 22px Arial;letter-spacing:1px}.field:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px var(--soft)}#prefix{color:var(--purple);border-right:2px solid var(--line);padding-right:14px}input{background:none;border:none;outline:none;letter-spacing:2px;width:100%;min-width:0}input::placeholder{color:var(--muted);opacity:.55}#check{background:linear-gradient(115deg,#7952ef,#5930d3);color:white;border:none;height:58px;padding:0 32px;font-size:17px;box-shadow:0 5px 15px #613ddd26}#check:hover{filter:brightness(1.09)}.chips{margin:15px 0;gap:7px;flex-wrap:wrap}.chips button{padding:6px 12px;background:var(--bg);font:600 14px monospace;border-radius:9px}.chips span,small,footer,#state{font-size:14px;color:var(--muted)}.chips span{margin-right:5px}form>small{display:block;border-top:1px solid var(--line);padding-top:14px;line-height:1.7}#area{margin:0 32px}h2{font-size:21px;margin:0}#filter{max-width:48%}#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}article{padding:18px;flex-wrap:wrap;border-radius:16px}article b{font:700 21px Arial;letter-spacing:1px;display:block;margin-bottom:5px}article button{padding:10px;color:var(--purple)}.empty{grid-column:1/-1;padding:24px 10px;text-align:center;color:var(--muted);border-style:dashed}.empty svg{display:block;width:42px;height:42px;background:var(--soft);border-radius:14px;padding:10px;stroke:var(--purple);fill:none;stroke-width:1.8;margin:0 auto 10px}footer{margin:28px 32px;flex-wrap:wrap}footer a{font:600 13px Arial;padding:9px 12px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#362175;color:white;border-radius:12px;padding:12px 18px;width:max-content;max-width:90%;z-index:3}#toast:empty,#state:empty,[hidden]{display:none!important}progress{width:100%;accent-color:var(--purple);height:8px}
 @media(max-width:720px){main{padding:0 12px}header{height:68px}.brand{font-size:21px;gap:5px}.brand svg{width:30px;height:30px}header .actions{gap:5px}#saved,#lang,#theme{padding:8px;min-height:40px;gap:4px}#saved span{display:none}.hero{padding:24px 17px 65px;border-radius:21px}.art{right:-3%;top:-14%;width:34%}h1{font-size:clamp(21px,5.6vw,30px);letter-spacing:-.6px;max-width:77%}.hero p{font-size:13px;max-width:75%}.eyebrow{font-size:9px;letter-spacing:1px;gap:5px}form{margin:-45px 5px 22px;padding:16px 13px}nav button{font-size:15px;padding:11px 8px;gap:5px}nav small{font-size:12px}nav i{width:21px;height:21px;font-size:14px}nav{margin-bottom:15px;gap:7px}.search{display:grid;grid-template-columns:100%}#check,.field{height:51px}.chips{gap:5px}.chips button{padding:7px 8px}.chips{display:grid;grid-template-columns:repeat(3,1fr)}.chips span{grid-column:1/-1;width:100%;font-size:13px}form>small,footer{font-size:13px}#area,footer{margin:0 5px}#grid{grid-template-columns:1fr}h2{font-size:18px}select{padding:8px;font-size:13px}footer{margin:22px 5px;justify-content:center;text-align:center}article{padding:14px}article b{font-size:18px}}
-</style>
+#check.running{background:#b42345}#more{margin:12px auto}#state{font-variant-numeric:tabular-nums}</style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#7044ec"/><path d="M10 29V12l18 16V11" stroke="white" stroke-width="5" stroke-linejoin="round" fill="none"/><circle cx="29" cy="9" r="4" fill="#92f4d3"/></svg>nSedo</div><div class="actions"><button id="lang"></button><button id="theme"></button><button id="saved"></button></div></header>
 <section class="hero">
@@ -19,8 +19,8 @@ form,article,.empty{background:var(--card);border:1px solid var(--line);border-r
 <label for="digits" data-t="শুরু, শেষ বা পুরো নম্বর লিখুন|Enter a prefix, ending or full number"></label>
 <div class="row search"><div class="field"><span id="prefix">018</span><input id="digits" inputmode="numeric" maxlength="22" placeholder="018666" autocomplete="off" required></div><button id="check"></button></div>
 <div class="chips"><span data-t="জনপ্রিয় প্যাটার্ন|Popular patterns"></span></div>
-<small data-t="018666 লিখলে শুরুতে 018666, আর 666 লিখলে শেষে 666 মিলবে। আংশিক সার্চে অপারেটরের কাছে ৫টি নমুনা যাচাই হয়।|018666 matches the beginning. 666 matches the ending. Partial searches check five samples with the operator."></small></form>
-<div id="area"><div class="row"><h2 id="heading"></h2><select id="filter"><option value="all" data-t="সব মিল|All matches"></option><option value="vip" data-t="VIP প্যাটার্ন|VIP patterns"></option></select></div><p role="status" id="state"></p><progress id="bar" hidden></progress><div id="grid"></div></div>
+<small data-t="018666 লিখলে শুরুতে 018666, আর 666 লিখলে শেষে 666 মিলবে। আংশিক সার্চে অপারেটরের কাছে একে একে নম্বর যাচাই হবে। থামাতে স্টপ চাপুন।|018666 matches the beginning. 666 matches the ending. Partial searches check numbers with the operator until stopped or exhausted."></small></form>
+<div id="area"><div class="row"><h2 id="heading"></h2><select id="filter"><option value="all" data-t="সব মিল|All matches"></option><option value="vip" data-t="VIP প্যাটার্ন|VIP patterns"></option></select></div><p role="status" id="state"></p><progress id="bar" hidden></progress><div id="grid"></div><button id="more" hidden></button></div>
 <footer><span data-t="nSedo একটি স্বতন্ত্র টুল। বুকিংয়ের আগে নম্বর আবার যাচাই করুন।|Independent tool by nSedo. Recheck availability before booking."></span><div class="actions"><a href="https://www.robi.com.bd/en/sim-services?requestType=NEW" target="_blank" rel="noopener">Robi SIM ↗</a><a href="https://www.bd.airtel.com/bn/sim-services" target="_blank" rel="noopener">Airtel SIM ↗</a></div></footer>
 </main><div id="toast" role="status"></div>
 <script>
@@ -31,20 +31,32 @@ const matches=n=>n.startsWith(starts)&&n.endsWith(ending);
 let favorites=new Set(),results=new Set(),queryText='',showSaved=false,busy=false,timer;
 try{favorites=new Set(JSON.parse(localStorage.getItem('vip.pro')||'[]').filter(n=>/^01[68]\d{8}$/.test(n)))}catch{}
 function message(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2100)}
+let stopped=false,limited=false,active=null,wake=null,seed=0,visible=40;
+function stop(){
+ if(!busy)return;
+ stopped=true;
+ active?.abort();
+ wake?.();
+}
+window.addEventListener('pagehide',stop);
+$('more').onclick=()=>{visible+=40;render()};
 async function lookup(n){
  const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),12000);
  try{
+ active=controller;
  const response=await fetch('https://da-api.robi.com.bd/da-nll/free-msisdn/get-msisdn-list',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',signal:controller.signal,body:JSON.stringify({msisdn:'88'+n,brand:n.startsWith('018')?'ROBI':'AIRTEL',simCategory:'PREPAID'})});
+ if(response.status===429)limited=true;
  if(!response.ok)throw Error();
  const data=await response.json();
  if(data.status!=='SUCCESSFUL'||typeof data.available!=='boolean')throw Error();
+ if(stopped)throw Error();
  if(data.available)results.add(n);else results.delete(n);
  for(const raw of Array.isArray(data.freeMsisdnList)?data.freeMsisdnList:[]){
  const alt=String(raw).replace(/^88/,'');
  if(alt!==n&&/^01[68]\d{8}$/.test(alt)&&matches(alt))results.add(alt);
  }
  return data.available;
- }finally{clearTimeout(timeout)}
+ }finally{active=null;clearTimeout(timeout)}
 }
 const paths={heart:'M12 21 3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',copy:'M9 9H21V21H9ZM5 15H3V3H15V5',moon:'M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',back:'M20 12H4M11 5l-7 7 7 7'};
 function icon(k,on=false){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="'+(on?'currentColor':'none')+'" d="'+paths[k]+'"/></svg>'}
@@ -78,7 +90,8 @@ function render(){
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=el.dataset.t.split('|')[+en]);
  $('lang').textContent=en?'বাংলা':'EN';$('theme').innerHTML=icon(dark?'sun':'moon');
  $('theme').ariaLabel=dark?t('লাইট মোড','Light mode'):t('ডার্ক মোড','Dark mode');
- $('check').innerHTML=icon('search')+(busy?t('যাচাই চলছে…','Checking…'):t('লাইভ যাচাই করুন','Check availability'));
+ $('check').classList.toggle('running',busy);
+ $('check').innerHTML=busy?t('■  স্টপ','■  Stop'):icon('search')+(queryText&&(error||stopped)&&count>1?t('আবার শুরু করুন','Resume'):t('লাইভ যাচাই করুন','Check availability'));
  saved.innerHTML=icon(showSaved?'back':'heart')+'<span>'+(showSaved?t('ফিরুন','Back'):t('পছন্দ','Saved'))+'</span>'+favorites.size;
  saved.ariaLabel=showSaved?t('ফিরুন','Back'):t('পছন্দের নম্বর','Saved numbers');
  $('heading').textContent=showSaved?t('পছন্দের নম্বর','Saved numbers'):t('অনুসন্ধানের ফলাফল','Search results');
@@ -86,16 +99,18 @@ function render(){
  $('state').hidden=filter.hidden=showSaved;
  $('bar').hidden=!busy;$('bar').max=count||1;$('bar').value=done;
  const match=n=>!!queryText&&matches(n), rank=n=>10*match(n)+!!pattern(n);
- const hits=[...results].filter(match).length;
- $('state').textContent=!queryText?'':busy?t('যাচাই চলছে','Checking')+' · '+(done+1)+' / '+count:error?t('যাচাই অসম্পূর্ণ। একটু পরে আবার চেষ্টা করুন।','Check incomplete. Please retry later.')+' ('+done+'/'+count+')':(count===1?full+(available?t(' এখন খালি।',' is available.'):t(' এখন খালি নেই।',' is unavailable.')):t('৫টি নমুনা যাচাই হয়েছে।','Checked 5 samples.'))+' '+t('মিলেছে ','Matches ')+hits;
+ const status=busy?t('যাচাই চলছে','Checking'):limited?t('অপারেটরের সীমা পৌঁছেছে। পরে চেষ্টা করুন।','Operator limit reached. Try later.'):error?t('সংযোগে সমস্যা। পরে চেষ্টা করুন।','Connection error. Try later.'):stopped?t('থামানো হয়েছে','Stopped'):count===1?full+(available?t(' এখন খালি।',' is available.'):t(' এখন খালি নেই।',' is unavailable.')):t('যাচাই শেষ','Complete');
+ $('state').textContent=queryText?status+' · '+t('যাচাই ','Checked ')+done.toLocaleString('en-US')+' / '+count.toLocaleString('en-US')+' · '+t('মিলেছে ','Matches ')+results.size:'';
  const grid=$('grid');grid.replaceChildren();
  const list=Array.from(showSaved?favorites:results).filter(n=>showSaved||filter.value==='all'||(filter.value==='vip'?pattern(n):match(n))).sort((a,b)=>rank(b)-rank(a));
+ $('more').hidden=list.length<=visible;
+ $('more').textContent=t('আরও দেখুন','Show more');
  if(!list.length){
  const box=document.createElement('div');box.className='empty';
- box.innerHTML=icon(showSaved?'heart':'search')+(showSaved?t('হার্ট চিহ্নে চাপলে নম্বর এখানে থাকবে।','Tap a heart to save a number here.'):results.size?t('এই ফিল্টারে কোনো নম্বর নেই।','No numbers match this filter.'):busy?t('অপারেটরের উত্তরের অপেক্ষায়…','Waiting for the operator…'):queryText?(error?t('ফলাফল পাওয়া যায়নি।','No results received.'):count===1?t('এই নম্বরটি খালি নেই।','This number is unavailable.'):t('এই ৫টি নমুনায় মিল নেই। আবার খুঁজলে অন্য নম্বর যাচাই হবে।','No match in this sample. Search again to check another set.')):t('একটি প্যাটার্ন বেছে নিন অথবা নিজের নম্বর লিখুন।','Choose a pattern or enter a number above.'));
+ box.innerHTML=icon(showSaved?'heart':'search')+(showSaved?t('হার্ট চিহ্নে চাপলে নম্বর এখানে থাকবে।','Tap a heart to save a number here.'):results.size?t('এই ফিল্টারে কোনো নম্বর নেই।','No numbers match this filter.'):busy?t('অপারেটরের উত্তরের অপেক্ষায়…','Waiting for the operator…'):queryText?(error||stopped?t('ফলাফল পাওয়া যায়নি।','No results received.'):count===1?t('এই নম্বরটি খালি নেই।','This number is unavailable.'):t('মিলে যাওয়া কোনো খালি নম্বর পাওয়া যায়নি।','No matching numbers available.')):t('একটি প্যাটার্ন বেছে নিন অথবা নিজের নম্বর লিখুন।','Choose a pattern or enter a number above.'));
  grid.append(box);
  }
- for(const n of list){
+ for(const n of list.slice(0,visible)){
  const card=document.createElement('article'), info=document.createElement('div'), num=document.createElement('b'), note=document.createElement('small');
  num.textContent=n.slice(0,3)+' '+n.slice(3,7)+' '+n.slice(7);
  note.textContent=(showSaved?t('আবার যাচাই করুন','Recheck'):t('মিলেছে','Match'))+' · '+(pattern(n)|| (n.startsWith('018')?'Robi':'Airtel'));
@@ -113,23 +128,35 @@ $('theme').onclick=()=>{dark=!dark;try{localStorage.vipMode=dark?'dark':'light'}
 $('lang').onclick=()=>{en=!en;try{localStorage.vipLang=en?'en':'bn'}catch{}render()};
 saved.onclick=()=>{showSaved=!showSaved;render()};filter.onchange=render;
 document.querySelector('form').onsubmit=async e=>{
- e.preventDefault();if(busy)return;
+ e.preventDefault();if(busy){stop();return}
  const s=normalized(), prefix=/^01[68]/.test(s);
  if(!/^\d+$/.test(s)||s.length>(prefix?11:8)){message(t('সঠিক ০১৬ বা ০১৮ নম্বর অথবা ১–৮টি অঙ্ক দিন','Enter a valid 016 or 018 number or 1–8 digits'));return}
+ const resume=queryText===s&&(error||stopped)&&done<count;
+ if(!resume){
  syncInput();
  starts=prefix?s:$('prefix').textContent;ending=prefix?'':s;
- queryText=s;showSaved=false;busy=true;results.clear();filter.value='all';
- const width=11-starts.length-ending.length, seed=Math.floor(Math.random()*1e8);
- count=width?5:1;full=starts+ending;done=0;error=false;
- const controls=document.querySelectorAll('form button, input, #saved');controls.forEach(b=>b.disabled=true);
- try{
- while(done<count){
- render();
- const middle=width?String((seed+done*7919)%10**width).padStart(width,'0'):'';
- available=await lookup(starts+middle+ending);done++;
- if(done<count)await new Promise(r=>setTimeout(r,700));
+ queryText=s;results.clear();filter.value='all';visible=40;
+ count=10**(11-starts.length-ending.length);
+ seed=Math.floor(Math.random()*count);full=starts+ending;done=0;
  }
- }catch{error=true}
+ const width=11-starts.length-ending.length;
+ showSaved=false;busy=true;error=stopped=limited=false;
+ const controls=document.querySelectorAll('form button:not(#check), input, #saved');controls.forEach(b=>b.disabled=true);
+ try{
+ render();
+ while(done<count&&!stopped){
+ // 7919 is coprime to every power of ten, so each completion is visited once.
+ const middle=width?String((seed+done*7919)%count).padStart(width,'0'):'';
+ available=await lookup(starts+middle+ending);done++;
+ if(done<count&&!stopped){
+ render();
+ await new Promise(resolve=>{
+ const id=setTimeout(()=>{wake=null;resolve()},3000);
+ wake=()=>{clearTimeout(id);wake=null;resolve()};
+ });
+ }
+ }
+ }catch{error=!stopped}
  finally{busy=false;controls.forEach(b=>b.disabled=false);render()}
 };
 choose('018');render();
